@@ -21,13 +21,13 @@ jobs:
       - name: Build runtime image
         run: |
           docker build -t polevod-app:ci \
-            --label "org.opencontainers.image.source=https://github.com" .
+            --label "org.opencontainers.image.source=https://github.com/Nihil10084/POLEVOD.RF" .
       - name: Smoke runtime image
         run: |
           docker run -d --name polevod-ci polevod-app:ci
           for i in {1..20}; do
             if docker exec polevod-ci python -c \
-              "import urllib.request as u; u.urlopen('http://127.0.0', timeout=2)"; then
+              "import http.client as h; c=h.HTTPConnection('127.0.0.1', 8000, timeout=2); c.request('GET', '/health'); assert c.getresponse().status==200"; then
               exit 0
             fi
             sleep 1

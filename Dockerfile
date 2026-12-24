@@ -9,5 +9,5 @@ COPY modules/ ./modules/
 USER appuser
 EXPOSE 8000
 HEALTHCHECK --interval=10s --timeout=3s --start-period=5s \
-    CMD python -c "import urllib.request as u; u.urlopen('http://127.0.0', timeout=2)"
+    CMD python -c "import http.client as h; c=h.HTTPConnection('127.0.0.1', 8000, timeout=2); c.request('GET', '/health'); assert c.getresponse().status==200"
 CMD ["python", "-m", "projects.src.app"]
