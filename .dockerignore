@@ -1,0 +1,16 @@
+.git
+.github
+.venv
+**/__pycache__/
+**/.pytest_cache/
+**/*.pyc
+.env
+.env.*
+!.env.example
+*.log
+source-material/
+docs/
+projects/docs/
+teams/
+tests/manual/
+*.tar
