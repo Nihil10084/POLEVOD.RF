@@ -12,6 +12,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pip install -r tests/automated/requirements-dev.txt
       - name: Run full test suite
-        run: python -m pytest -q
+        run: python -m pytest -c tests/automated/pytest.ini -q
