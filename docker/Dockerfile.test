@@ -1,0 +1,10 @@
+FROM python:3.12-slim
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+COPY requirements.txt ./
+COPY tests/automated/requirements-dev.txt ./tests/automated/requirements-dev.txt
+RUN python -m pip install --no-cache-dir -r tests/automated/requirements-dev.txt
+COPY projects/ ./projects/
+COPY modules/ ./modules/
+COPY tests/automated/ ./tests/automated/
+CMD ["python", "-m", "pytest", "-c", "tests/automated/pytest.ini", "-q"]
